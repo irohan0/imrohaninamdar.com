@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rohan Inamdar — AI Researcher & Engineer</title>
+<meta name="description" content="Rohan Inamdar — MSc AI @ University of Manchester. 5 publications, 2 patents. AI/ML Engineer, Data Analyst, Quant Researcher.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070708;--bg2:#0d0d0f;--bg3:#141416;--bg4:#1c1c1f;--acc:#e8f025;--adim:rgba(232,240,37,0.10);--abor:rgba(232,240,37,0.20);--red:#ff4444;--cyan:#00d4ff;--tx:#eeeae0;--tx2:#888580;--tx3:#484542;--bor:rgba(238,234,224,0.07);--bor2:rgba(238,234,224,0.13)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.7;overflow-x:hidden}
+
+/* PAGE SWITCHER */
+.page{display:none}.page.active{display:block}
+.role-bar{position:fixed;top:0;left:0;right:0;z-index:300;background:var(--acc);display:flex;align-items:center;justify-content:center;gap:0;height:36px}
+.role-tab{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--bg);padding:0 1.5rem;height:100%;display:flex;align-items:center;cursor:pointer;border-right:1px solid rgba(0,0,0,.12);transition:background .15s;text-decoration:none;font-weight:500}
+.role-tab:last-child{border-right:none}
+.role-tab:hover,.role-tab.active{background:rgba(0,0,0,.12)}
+.role-tab.main{font-weight:700;background:rgba(0,0,0,.08)}
+
+/* NAV */
+nav{position:fixed;top:36px;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1rem 3.5rem;border-bottom:1px solid var(--bor);background:rgba(7,7,8,0.92);backdrop-filter:blur(16px)}
+.nl{font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;color:var(--tx);text-decoration:none}.nl em{color:var(--acc);font-style:normal}
+.nls{display:flex;gap:2.25rem;list-style:none}.nls a{font-family:'JetBrains Mono',monospace;font-size:.67rem;color:var(--tx2);text-decoration:none;letter-spacing:.09em;text-transform:uppercase;transition:color .18s}.nls a:hover{color:var(--acc)}
+.nc{font-family:'JetBrains Mono',monospace;font-size:.67rem;letter-spacing:.06em;color:var(--bg);background:var(--acc);padding:.5rem 1.15rem;text-decoration:none;font-weight:500;transition:opacity .18s}.nc:hover{opacity:.86}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 3.5rem 5rem;position:relative;overflow:hidden;padding-top:90px}
+.hgrid{position:absolute;inset:0;background-image:linear-gradient(var(--bor) 1px,transparent 1px),linear-gradient(90deg,var(--bor) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 75% 65% at 48% 38%,black 30%,transparent 100%)}
+.hglow{position:absolute;top:35%;left:52%;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(232,240,37,.065) 0%,transparent 70%);pointer-events:none}
+.hbadge{display:inline-flex;align-items:center;gap:.6rem;font-family:'JetBrains Mono',monospace;font-size:.67rem;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:1.8rem;opacity:0;animation:fu .6s .1s forwards}
+.hbadge::before{content:'';width:28px;height:1px;background:var(--acc)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--acc);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+h1.hn{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(4.5rem,11vw,10.5rem);line-height:.92;letter-spacing:-.035em;color:var(--tx);margin-bottom:.3rem;opacity:0;animation:fu .7s .2s forwards}
+h1.hn .l2{color:var(--acc);display:block}
+.htag{font-size:1.08rem;color:var(--tx2);max-width:610px;margin:2.2rem 0 2.8rem;font-weight:300;line-height:1.65;opacity:0;animation:fu .7s .38s forwards}
+.htag strong{color:var(--tx);font-weight:500}
+.hctas{display:flex;gap:.9rem;flex-wrap:wrap;align-items:center;opacity:0;animation:fu .7s .52s forwards}
+.bf{font-family:'JetBrains Mono',monospace;font-size:.74rem;letter-spacing:.05em;color:var(--bg);background:var(--acc);padding:.82rem 1.9rem;text-decoration:none;font-weight:500;transition:opacity .18s,transform .15s}.bf:hover{opacity:.88;transform:translateY(-1px)}
+.bg{font-family:'JetBrains Mono',monospace;font-size:.74rem;letter-spacing:.05em;color:var(--tx2);background:transparent;border:1px solid var(--bor2);padding:.82rem 1.9rem;text-decoration:none;transition:color .18s,border-color .18s}.bg:hover{color:var(--acc);border-color:var(--abor)}
+.hstats{display:flex;gap:3.5rem;margin-top:5.5rem;padding-top:2.8rem;border-top:1px solid var(--bor);opacity:0;animation:fu .7s .65s forwards;flex-wrap:wrap}
+.sv{font-family:'Syne',sans-serif;font-weight:700;font-size:2.4rem;color:var(--tx);line-height:1;letter-spacing:-.02em}.sv sup{color:var(--acc);font-size:1rem}
+.sk{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--tx3);letter-spacing:.09em;text-transform:uppercase;margin-top:.45rem}
+
+/* ROLE HERO (for sub-pages) */
+.rh-wrap{min-height:60vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 3.5rem 5rem;position:relative;overflow:hidden;padding-top:130px}
+.rh-pill{display:inline-flex;align-items:center;gap:.6rem;font-family:'JetBrains Mono',monospace;font-size:.67rem;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:1.5rem}
+.rh-pill::before{content:'';width:28px;height:1px;background:var(--acc)}
+.rh-title{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(3rem,7vw,6.5rem);line-height:.95;letter-spacing:-.035em;color:var(--tx);margin-bottom:1.5rem}
+.rh-title em{color:var(--acc);font-style:normal;display:block}
+.rh-sub{font-size:1rem;color:var(--tx2);max-width:560px;font-weight:300;line-height:1.65;margin-bottom:2.5rem}
+.rh-sub strong{color:var(--tx);font-weight:500}
+.rh-back{font-family:'JetBrains Mono',monospace;font-size:.67rem;letter-spacing:.06em;color:var(--tx3);text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;margin-bottom:2rem;transition:color .18s}.rh-back:hover{color:var(--acc)}.rh-back::before{content:'←'}
+
+/* SECTIONS */
+section{padding:7rem 3.5rem;position:relative}
+.sh{display:flex;align-items:baseline;gap:1rem;margin-bottom:4rem}
+.shn{font-family:'JetBrains Mono',monospace;font-size:.67rem;color:var(--acc);letter-spacing:.1em}
+.sht{font-family:'Syne',sans-serif;font-weight:700;font-size:clamp(1.8rem,3.5vw,2.7rem);letter-spacing:-.025em;color:var(--tx)}
+.shl{flex:1;height:1px;background:var(--bor);margin-left:.5rem;align-self:center}
+
+/* ABOUT */
+#about,#about-da,#about-quant,#about-aiml{background:var(--bg2);border-top:1px solid var(--bor);border-bottom:1px solid var(--bor)}
+.alo{display:grid;grid-template-columns:1fr 1.45fr;gap:5rem;align-items:start}
+.al{display:flex;flex-direction:column;gap:1.25rem}
+.ib{background:var(--bg3);border:1px solid var(--bor);padding:1.35rem}
+.il{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);margin-bottom:.45rem}
+.iv{font-size:.86rem;color:var(--tx2);line-height:1.55}.iv strong{color:var(--tx);font-weight:500}
+.socs{display:flex;gap:.55rem;flex-wrap:wrap}
+.soc{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.05em;color:var(--tx2);text-decoration:none;border:1px solid var(--bor);padding:.36rem .82rem;transition:color .18s,border-color .18s}.soc:hover{color:var(--acc);border-color:var(--abor)}
+.at p{color:var(--tx2);margin-bottom:1.1rem;font-size:.98rem}.at p strong{color:var(--tx);font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:.42rem;margin-top:1.75rem}
+.tg{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.04em;color:var(--acc);background:var(--adim);border:1px solid var(--abor);padding:.28rem .72rem}
+
+/* RESEARCH */
+#research,#research-da,#research-quant,#research-aiml{background:var(--bg)}
+.rlist{display:flex;flex-direction:column}
+.ri{display:grid;grid-template-columns:90px 1fr auto;gap:2.25rem;align-items:start;padding:2.5rem 0;border-bottom:1px solid var(--bor);opacity:0;transform:translateY(16px);transition:opacity .45s ease,transform .45s ease}.ri:first-child{border-top:1px solid var(--bor)}.ri.vis{opacity:1;transform:translateY(0)}
+.rp{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--tx3);letter-spacing:.04em;padding-top:.2rem;line-height:1.65}
+.ro{font-family:'Syne',sans-serif;font-size:1rem;font-weight:600;color:var(--tx);margin-bottom:.2rem}
+.rr{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--acc);margin-bottom:.8rem;letter-spacing:.03em}
+.rb{list-style:none;padding:0}.rb li{display:flex;gap:.55rem;margin-bottom:.3rem;font-size:.84rem;color:var(--tx2);line-height:1.55}.rb li::before{content:'›';color:var(--acc);flex-shrink:0}
+.rbdg{font-family:'JetBrains Mono',monospace;font-size:.59rem;letter-spacing:.05em;padding:.26rem .62rem;border:1px solid var(--bor);color:var(--tx3);white-space:nowrap;align-self:start}
+
+/* PUBLICATIONS */
+#publications,#pub-da,#pub-quant,#pub-aiml{background:var(--bg2);border-top:1px solid var(--bor);border-bottom:1px solid var(--bor)}
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem}
+.pub{background:var(--bg3);border:1px solid var(--bor);padding:1.75rem;opacity:0;transform:translateY(16px);transition:opacity .45s ease,transform .45s ease,border-color .2s}.pub:hover{border-color:var(--abor);transform:translateY(-2px) !important}.pub.vis{opacity:1;transform:translateY(0)}
+.pt{font-family:'JetBrains Mono',monospace;font-size:.59rem;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:.65rem}.pt.pat{color:var(--cyan)}
+.ptit{font-family:'Syne',sans-serif;font-size:.9rem;font-weight:600;color:var(--tx);line-height:1.4;margin-bottom:.65rem}
+.pv{font-size:.77rem;color:var(--tx3);font-style:italic;margin-bottom:1rem}
+.pl{font-family:'JetBrains Mono',monospace;font-size:.64rem;color:var(--acc);text-decoration:none;letter-spacing:.05em;display:inline-flex;align-items:center;gap:.35rem;transition:opacity .18s}.pl:hover{opacity:.7}.pl::after{content:'→'}
+
+/* PROJECTS */
+#projects,#proj-da,#proj-quant,#proj-aiml{background:var(--bg)}
+.projg{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.proj{background:var(--bg3);border:1px solid var(--bor);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(16px);transition:opacity .45s ease,transform .45s ease,border-color .2s}.proj:hover{border-color:var(--abor)}.proj.vis{opacity:1;transform:translateY(0)}
+.proj.wide{grid-column:span 2;flex-direction:row}.proj.wide .pb{flex:1}
+.proj.wide .pa{width:130px;flex-shrink:0;background:var(--bg4);border-left:1px solid var(--bor);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:.52rem;color:var(--tx3);writing-mode:vertical-rl;letter-spacing:.18em;text-transform:uppercase}
+.ph{padding:1.5rem 1.5rem 0;display:flex;justify-content:space-between;align-items:start;margin-bottom:.65rem}
+.pc{font-family:'JetBrains Mono',monospace;font-size:.57rem;letter-spacing:.09em;text-transform:uppercase;color:var(--acc);background:var(--adim);border:1px solid var(--abor);padding:.2rem .58rem}
+.py{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--tx3)}
+.pnm{font-family:'Syne',sans-serif;font-size:.93rem;font-weight:600;color:var(--tx);padding:0 1.5rem;margin-bottom:.6rem;line-height:1.35}
+.pd{font-size:.79rem;color:var(--tx2);padding:0 1.5rem;line-height:1.6;flex:1}
+.pft{padding:1.1rem 1.5rem;margin-top:1.25rem;border-top:1px solid var(--bor);display:flex;justify-content:space-between;align-items:center}
+.stk{display:flex;gap:.35rem;flex-wrap:wrap}
+.st{font-family:'JetBrains Mono',monospace;font-size:.56rem;color:var(--tx3);border:1px solid var(--bor);padding:.1rem .42rem;letter-spacing:.04em}
+.plks{display:flex;gap:.4rem}
+.plk{font-family:'JetBrains Mono',monospace;font-size:.61rem;color:var(--tx2);text-decoration:none;border:1px solid var(--bor);padding:.26rem .58rem;transition:color .18s,border-color .18s}.plk:hover{color:var(--acc);border-color:var(--abor)}
+
+/* SKILLS */
+#skills,#skills-da,#skills-quant,#skills-aiml{background:var(--bg2);border-top:1px solid var(--bor);border-bottom:1px solid var(--bor)}
+.skg{display:grid;grid-template-columns:repeat(3,1fr);gap:2.5rem}
+.sgt{font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:1.25rem;padding-bottom:.65rem;border-bottom:1px solid var(--bor)}
+.skl{display:flex;flex-direction:column;gap:.7rem}
+.ski{display:flex;justify-content:space-between;align-items:center}
+.skn{font-size:.84rem;color:var(--tx2)}
+.skb{width:90px;height:2px;background:var(--bor);position:relative;overflow:hidden}
+.skf{position:absolute;top:0;left:0;bottom:0;background:var(--acc);width:0;transition:width 1.1s cubic-bezier(.4,0,.2,1)}
+
+/* CONTACT */
+#contact,#contact-da,#contact-quant,#contact-aiml{background:var(--bg)}
+.cw{max-width:820px;margin:0 auto;text-align:center}
+.chl{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2.8rem,7vw,5.5rem);letter-spacing:-.035em;line-height:.95;color:var(--tx);margin-bottom:1.5rem}
+.chl em{color:var(--acc);font-style:normal;display:block}
+.csub{color:var(--tx2);font-size:1rem;max-width:480px;margin:0 auto 3rem;font-weight:300}
+.ccards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2.5rem}
+.cc{background:var(--bg3);border:1px solid var(--bor);padding:1.6rem;text-decoration:none;transition:border-color .2s,transform .2s;display:block}.cc:hover{border-color:var(--abor);transform:translateY(-2px)}
+.ccl{font-family:'JetBrains Mono',monospace;font-size:.59rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);margin-bottom:.45rem}
+.ccv{font-size:.84rem;color:var(--tx);word-break:break-all}
+
+/* ROLE HIGHLIGHT BOX */
+.role-highlight{background:var(--adim);border:1px solid var(--abor);padding:2rem 2.5rem;margin-bottom:3rem}
+.rh-label{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:.75rem}
+.rh-points{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.5rem .75rem}
+.rh-points li{display:flex;gap:.5rem;font-size:.87rem;color:var(--tx2);line-height:1.5}.rh-points li::before{content:'✓';color:var(--acc);flex-shrink:0}
+
+/* FOOTER */
+footer{padding:1.75rem 3.5rem;border-top:1px solid var(--bor);display:flex;justify-content:space-between;align-items:center}
+.fl{font-family:'Syne',sans-serif;font-weight:800;font-size:.85rem;color:var(--tx3)}
+.fc{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--tx3);letter-spacing:.05em}
+
+@keyframes fu{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:900px){
+  nav{padding:1rem 1.25rem}.nls{display:none}
+  #hero,section,.rh-wrap{padding:5rem 1.25rem 3.5rem}
+  #hero{padding-top:110px}.rh-wrap{padding-top:110px}
+  h1.hn{font-size:clamp(3.5rem,14vw,6rem)}
+  .rh-title{font-size:clamp(2.5rem,10vw,4rem)}
+  .hstats{gap:2rem;margin-top:3.5rem}
+  .alo{grid-template-columns:1fr;gap:2.5rem}
+  .ri{grid-template-columns:60px 1fr}.rbdg{display:none}
+  .pgrid{grid-template-columns:1fr}
+  .projg{grid-template-columns:1fr}.proj.wide{flex-direction:column;grid-column:span 1}.proj.wide .pa{display:none}
+  .skg{grid-template-columns:1fr}
+  .ccards{grid-template-columns:1fr}
+  .rh-points{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:.75rem;text-align:center;padding:1.75rem 1.25rem}
+  .role-bar{overflow-x:auto;justify-content:flex-start}.role-tab{font-size:.55rem;padding:0 1rem;white-space:nowrap}
+}
+</style>
+</head>
+<body>
+
+<!-- ROLE SWITCHER BAR -->
+<div class="role-bar">
+  <a class="role-tab main active" data-page="main" href="#">⬡ Full Portfolio</a>
+  <a class="role-tab" data-page="da" href="#">[DATA] Data Analyst</a>
+  <a class="role-tab" data-page="quant" href="#">[QUANT] Quant Analyst</a>
+  <a class="role-tab" data-page="aiml" href="#">[AI/ML] AI · ML Engineer</a>
+</div>
+
+<!-- ═══════════════════════════════════════════════ MAIN PAGE ══ -->
+<div class="page active" id="page-main">
+<nav>
+  <a href="#hero" class="nl">R<em>.</em>Inamdar</a>
+  <ul class="nls">
+    <li><a href="#about">About</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#publications">Papers</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:rohan.inamdar222@gmail.com" class="nc">Hire Me →</a>
+</nav>
+
+<section id="hero">
+  <div class="hgrid"></div>
+  <div class="hglow"></div>
+  <div class="hbadge"><div class="dot"></div>Open to opportunities · Manchester, UK</div>
+  <h1 class="hn">Rohan<span class="l2">Inamdar</span></h1>
+  <p class="htag"><strong>AI Engineer & Researcher.</strong> Motivated by the hardest, most <strong>challenging and multidisciplinary problems</strong> — from safe autonomous systems and 3D perception to LLMs, data science and quantitative research. MSc Artificial Intelligence @ <strong>University of Manchester</strong>.</p>
+  <div class="hctas">
+    <a href="#projects" class="bf">View My Work</a>
+    <a href="#contact" class="bg">Get In Touch</a>
+    <a href="https://scholar.google.com/citations?user=rnfdLu8AAAAJ&hl=en" target="_blank" class="bg">Google Scholar</a>
+    <a href="https://github.com/irohan0" target="_blank" class="bg">GitHub</a>
+  </div>
+  <div class="hstats">
+    <div><div class="sv">5</div><div class="sk">Publications</div></div>
+    <div><div class="sv">2</div><div class="sk">Patents</div></div>
+    <div><div class="sv">10<sup>+</sup></div><div class="sk">Projects</div></div>
+    <div><div class="sv">3</div><div class="sk">Research Labs</div></div>
+    <div><div class="sv">3</div><div class="sk">Countries</div></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="sh"><span class="shn">01</span><h2 class="sht">About Me</h2><div class="shl"></div></div>
+  <div class="alo">
+    <div class="al">
+      <div class="ib"><div class="il">Current</div><div class="iv"><strong>MSc Artificial Intelligence</strong><br>University of Manchester · Expected 2026</div></div>
+      <div class="ib"><div class="il">Undergraduate</div><div class="iv"><strong>B.Tech Electronics & Computer Engineering</strong><br>VIT Chennai · CGPA 8.38/10 · 2021–2025</div></div>
+      <div class="ib"><div class="il">Research Focus</div><div class="iv">Safe RL · NLP / LLMs · Computer Vision · Robotics · 3D Point Clouds · Autonomous Systems</div></div>
+      <div class="ib"><div class="il">Connect</div>
+        <div class="socs">
+          <a href="https://github.com/irohan0" target="_blank" class="soc">GitHub</a>
+          <a href="https://www.linkedin.com/in/rohan-inamdar-47aa4b251/" target="_blank" class="soc">LinkedIn</a>
+          <a href="https://scholar.google.com/citations?user=rnfdLu8AAAAJ&hl=en" target="_blank" class="soc">Scholar</a>
+          <a href="mailto:rohan.inamdar222@gmail.com" class="soc">Email</a>
+          <a href="tel:+447553993034" class="soc">+44 7553 993034</a>
+        </div>
+      </div>
+    </div>
+    <div class="at">
+      <p>I'm an <strong>AI engineer and researcher</strong> driven by a passion for challenging, multidisciplinary problems. During my B.Tech at VIT Chennai, I built one of the <strong>most extensive research records in my cohort</strong> — authoring 5 publications across IEEE Access, Elsevier and international conferences, filing 2 patents, conducting funded research in India and South Korea, and presenting at conferences as far afield as Minsk, Belarus.</p>
+      <p>My work spans an unusually wide range: <strong>safe reinforcement learning for autonomous vehicles</strong>, semantic segmentation of satellite imagery, 3D point cloud classification for AR/VR, robotic arm design, voice-enabled navigation, agri-robotics and deepfake detection. Most recently, I built a <strong>full RAG pipeline for East Asian cuisine Q&A</strong> as part of my MSc coursework.</p>
+      <p>I bring the same depth and rigour whether building <strong>LLM/RAG pipelines</strong>, quantitative models, autonomous systems, or data-driven products. Currently based in Manchester, actively seeking roles in <strong>AI/ML engineering, data analysis and quantitative research</strong>.</p>
+      <div class="tags">
+        <span class="tg">Reinforcement Learning</span><span class="tg">LLMs & RAG</span><span class="tg">Computer Vision</span><span class="tg">Robotics / ROS2</span><span class="tg">3D Point Clouds</span><span class="tg">Autonomous Systems</span><span class="tg">PyTorch</span><span class="tg">Data Analysis</span><span class="tg">Quantitative Modelling</span><span class="tg">NLP</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="sh"><span class="shn">02</span><h2 class="sht">Research Experience</h2><div class="shl"></div></div>
+  <div class="rlist">
+    <div class="ri">
+      <div class="rp">Fall 2023 –<br>Present</div>
+      <div><div class="ro">SENSE Lab, VIT Chennai</div><div class="rr">Researcher — Safe RL & Semantic Segmentation</div>
+        <ul class="rb">
+          <li>Researched safe trajectory planning for self-driving vehicles using constrained Reinforcement Learning</li>
+          <li>Developed a hybrid UNet + Swin Transformer model for precise satellite image segmentation</li>
+          <li>Building a unified lightweight model covering aerial, ground and underwater datasets</li>
+          <li>Mentored by Prof. Nitish Katal; contributed to 2 published journal papers from this lab</li>
+        </ul>
+      </div>
+      <div class="rbdg">Chennai, India</div>
+    </div>
+    <div class="ri">
+      <div class="rp">Summer<br>2024</div>
+      <div><div class="ro">Jeonbuk National University</div><div class="rr">Research Intern — 3D Object Classification (AR/VR) · KEITI Funded</div>
+        <ul class="rb">
+          <li>Funded by Korea Environmental Industry and Technology Institute (KEITI)</li>
+          <li>Designed a lightweight Point Cloud Network for 3D object classification in AR/VR environments</li>
+          <li>Model outperformed SOTA baseline by 1.4% on benchmark datasets</li>
+          <li>Guided by Prof. R. Karthik and Prof. Jaehyuk Cho</li>
+        </ul>
+      </div>
+      <div class="rbdg">Jeonju, South Korea</div>
+    </div>
+    <div class="ri">
+      <div class="rp">Winter –<br>Summer 2024</div>
+      <div><div class="ro">SENSE Lab, VIT Chennai</div><div class="rr">Researcher — Robot Hand & Navigation Error Rerouting</div>
+        <ul class="rb">
+          <li>Designed a voice-enabled rerouting system for autonomous robot navigation failure recovery</li>
+          <li>Tested on TurtleBot3 Waffle using the ROS2 Nav2 stack in real and simulated environments</li>
+          <li>Engineered a precision robot hand for fine manipulation tasks — filed as Indian patent #202441087748</li>
+        </ul>
+      </div>
+      <div class="rbdg">Chennai, India</div>
+    </div>
+    <div class="ri">
+      <div class="rp">Fall 2023</div>
+      <div><div class="ro">NAHEP — World Bank / ICAR Funded</div><div class="rr">Research & Teaching Assistant — AgriBot</div>
+        <ul class="rb">
+          <li>Developed an autonomous AgriBot for pest and disease detection in organic farming</li>
+          <li>Designed robotic arm and voice-enabled navigation for field deployment</li>
+          <li>Taught a 2-week intensive course on Python, ML and Robotics to 10 international MSc/PhD students</li>
+        </ul>
+      </div>
+      <div class="rbdg">Parbhani, India</div>
+    </div>
+    <div class="ri">
+      <div class="rp">Summer<br>2023</div>
+      <div><div class="ro">VIT Chennai</div><div class="rr">Researcher — Deep Reinforcement Learning Navigation</div>
+        <ul class="rb">
+          <li>Trained a LiDAR-equipped mobile robot in ROS2 Gazebo 11 using the TD3 algorithm</li>
+          <li>Achieved 82% autonomous navigation accuracy for obstacle avoidance in dynamic environments</li>
+          <li>Used PyTorch and TensorBoard for training pipeline monitoring and visualisation</li>
+        </ul>
+      </div>
+      <div class="rbdg">Chennai, India</div>
+    </div>
+  </div>
+</section>
+
+<section id="publications">
+  <div class="sh"><span class="shn">03</span><h2 class="sht">Publications & Patents</h2><div class="shl"></div></div>
+  <div class="pgrid">
+    <div class="pub"><div class="pt">Journal · IEEE Access</div><div class="ptit">Point Cloud-based 3D Object Classification with Non-local Attention and Lightweight CNN</div><div class="pv">R. Karthik, Rohan Inamdar, S. Kavin Sundarr, J. Cho, V. E. Sathishkumar</div><a href="https://scholar.google.com/citations?user=rnfdLu8AAAAJ&hl=en" target="_blank" class="pl">View Paper</a></div>
+    <div class="pub"><div class="pt">Journal · E-Prime, Elsevier</div><div class="ptit">A Comprehensive Review on Safe Reinforcement Learning for Autonomous Vehicle Control in Dynamic Environments</div><div class="pv">Rohan Inamdar, Kavin Sundarr, Deepen Khandelwal, Varun Dev Sahu, Nitish Katal</div><a href="https://www.researchgate.net/publication/384859644" target="_blank" class="pl">View Paper</a></div>
+    <div class="pub"><div class="pt">Conference · CVIP 2024</div><div class="ptit">Embedding Swin Transformer with UNet for Segmentation of Urban Aerial Images</div><div class="pv">Kavin Sundarr, Rohan Inamdar, Varun Dev Sahu, Nitish Katal — 9th International CVIP Conference</div><a href="https://scholar.google.com/citations?user=rnfdLu8AAAAJ&hl=en" target="_blank" class="pl">View Paper</a></div>
+    <div class="pub"><div class="pt">Conference · ADOP 2024 · Minsk, Belarus</div><div class="ptit">Voice-Controlled Autonomous Agri-Robot for Organic Farming Pest and Disease Monitoring</div><div class="pv">Kavin Sundarr, Rohan Inamdar, Gopal U. Shinde — IV Int'l Conference on Agriculture Digitalization</div><a href="https://scholar.google.com/citations?user=rnfdLu8AAAAJ&hl=en" target="_blank" class="pl">View Paper</a></div>
+    <div class="pub"><div class="pt">Conference · Springer Nature · AIITA 2024</div><div class="ptit">Voice Control Integrated Navigation System for Autonomous Robots</div><div class="pv">Rohan R. Inamdar, S. Kavin Sundarr, Ajeyprasaath KB, Krishna Kumba — Singapore, pp. 451–463</div><a href="https://scholar.google.com/citations?user=rnfdLu8AAAAJ&hl=en" target="_blank" class="pl">View Paper</a></div>
+    <div class="pub"><div class="pt pat">Patent · India #202441039698 · Published May 2024</div><div class="ptit">A Surveillance System</div><div class="pv">K. Pradeep, K.P. Vijayakumar, K. Palani Thanaraj, Rohan Inamdar, S. Kavin Sundarr</div></div>
+    <div class="pub"><div class="pt pat">Patent · India #202441087748 · Published Nov 2024</div><div class="ptit">A Robotic Hand for Automation of Tasks</div><div class="pv">Rohan Inamdar, S. Kavin Sundarr, Ajeyprasaath KB, Vetrivelan P, Krishna Kumba, Patri Upendar</div></div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="sh"><span class="shn">04</span><h2 class="sht">Projects</h2><div class="shl"></div></div>
+  <div class="projg">
+    <div class="proj wide">
+      <div class="pb">
+        <div class="ph"><span class="pc">NLP · RAG · LLM</span><span class="py">2025</span></div>
+        <div class="pnm">RAG Culinary Assistant</div>
+        <div class="pd">End-to-end retrieval-augmented generation system for East Asian cuisine Q&A. Built from scratch across 6 Jupyter notebooks — data collection, FAISS ingestion, benchmarking, inference, evaluation and ablation studies. Gradio UI for demo day.</div>
+        <div class="pft"><div class="stk"><span class="st">RAG</span><span class="st">FAISS</span><span class="st">Python</span><span class="st">Gradio</span><span class="st">NLP</span></div><div class="plks"><a href="https://github.com/irohan0/rag-culinary-assistant" target="_blank" class="plk">GitHub</a></div></div>
+      </div>
+      <div class="pa">NLP · RAG · LLM Pipeline</div>
+    </div>
+    <div class="proj">
+      <div class="ph"><span class="pc">Computer Vision · IEEE</span><span class="py">2024</span></div>
+      <div class="pnm">Point Cloud 3D Classifier</div>
+      <div class="pd">Lightweight CNN with non-local attention for 3D object classification. Outperforms SOTA by 1.4%. KEITI-funded internship at Jeonbuk National University. Published in IEEE Access.</div>
+      <div class="pft"><div class="stk"><span class="st">PyTorch</span><span class="st">3D Vision</span><span class="st">AR/VR</span></div><div class="plks"><a href="https://github.com/irohan0" target="_blank" class="plk">GitHub</a></div></div>
+    </div>
+    <div class="proj">
+      <div class="ph"><span class="pc">Computer Vision · CVIP 2024</span><span class="py">2024</span></div>
+      <div class="pnm">Swin Transformer + UNet Segmentation</div>
+      <div class="pd">Hybrid model fusing UNet decoder with Swin Transformer encoder for satellite image segmentation. Outperforms DeepLab-v3+, UNet and SegNet. Published at CVIP 2024.</div>
+      <div class="pft"><div class="stk"><span class="st">PyTorch</span><span class="st">OpenCV</span><span class="st">Transformers</span></div><div class="plks"><a href="https://github.com/irohan0" target="_blank" class="plk">GitHub</a></div></div>
+    </div>
+    <div class="proj">
+      <div class="ph"><span class="pc">NLP</span><span class="py">2024</span></div>
+      <div class="pnm">Attention-Augmented BiLSTM Sentiment</div>
+      <div class="pd">Sentiment analysis using multi-head attention over BiLSTM layers. Outperforms standard LSTM and transformer baselines on complex language benchmarks.</div>
+      <div class="pft"><div class="stk"><span class="st">PyTorch</span><span class="st">BiLSTM</span><span class="st">Attention</span></div><div class="plks"><a href="https://github.com/irohan0" target="_blank" class="plk">GitHub</a></div></div>
+    </div>
+    <div class="proj">
+      <div class="ph"><span class="pc">Robotics · Springer</span><span class="py">2024</span></div>
+      <div class="pnm">VoiceBot — Autonomous TurtleBot3 Nav</div>
+      <div class="pd">Voice-commanded autonomous nav with 100+ commands, LiDAR + camera, 1.2s avg response across 5 map configs using ROS2 Nav2 stack. Paper published at AIITA 2024, Springer.</div>
+      <div class="pft"><div class="stk"><span class="st">ROS2</span><span class="st">Nav2</span><span class="st">PocketSphinx</span></div><div class="plks"><a href="https://github.com/irohan0" target="_blank" class="plk">GitHub</a></div></div>
+    </div>
+    <div class="proj">
+      <div class="ph"><span class="pc">Deep Learning</span><span class="py">2024</span></div>
+      <div class="pnm">Deepfake Detection — GRU + CNN</div>
+      <div class="pd">Real-time deepfake detection at 82% accuracy. Dedicated GRU model for video temporality combined with CNN image classifier. Trained across diverse multi-source datasets.</div>
+      <div class="pft"><div class="stk"><span class="st">PyTorch</span><span class="st">GRU</span><span class="st">CNN</span></div><div class="plks"><a href="https://github.com/irohan0" target="_blank" class="plk">GitHub</a></div></div>
+    </div>
+    <div class="proj">
+      <div class="ph"><span class="pc">Computer Vision · 97% Acc</span><span class="py">2023</span></div>
+      <div class="pnm">Lip Reading — 3DCNN + BiLSTM</div>
+      <div class="pd">Sentence-level lip reading at 97% accuracy using 3D-CNN and BiLSTM. Deployed as a full Django web application for real-time subtitle generation from lip movements.</div>
+      <div class="pft"><div class="stk"><span class="st">TensorFlow</span><span class="st">3D-CNN</span><span class="st">Django</span></div><div class="plks"><a href="https://github.com/irohan0" target="_blank" class="plk">GitHub</a></div></div>
+    </div>
+    <div class="proj">
+      <div class="ph"><span class="pc">RL · Robotics</span><span class="py">2023</span></div>
+      <div class="pnm">Deep Reinforced Robot — TD3 Navigation</div>
+      <div class="pd">TD3-based RL agent in ROS2 Gazebo 11 for autonomous obstacle avoidance. 82% navigation accuracy. Full training pipeline monitored with PyTorch and TensorBoard.</div>
+      <div class="pft"><div class="stk"><span class="st">ROS2</span><span class="st">PyTorch</span><span class="st">TD3</span></div><div class="plks"><a href="https://github.com/irohan0" target="_blank" class="plk">GitHub</a></div></div>
+    </div>
+    <div class="proj">
+      <div class="ph"><span class="pc">Agri-Robotics · World Bank</span><span class="py">2023</span></div>
+      <div class="pnm">AgriBot — Pest & Disease Detection</div>
+      <div class="pd">World Bank & ICAR funded autonomous agri-robot for pest and disease detection. Voice-enabled robotic arm with navigation deployed in field conditions under NAHEP programme.</div>
+      <div class="pft"><div class="stk"><span class="st">Python</span><span class="st">ROS</span><span class="st">CV</span><span class="st">Arduino</span></div><div class="plks"><a href="https://github.com/irohan0" target="_blank" class="plk">GitHub</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="sh"><span class="shn">05</span><h2 class="sht">Skills</h2><div class="shl"></div></div>
+  <div class="skg">
+    <div>
+      <div class="sgt">Languages</div>
+      <div class="skl">
+        <div class="ski"><span class="skn">Python</span><div class="skb"><div class="skf" data-w="95"></div></div></div>
+        <div class="ski"><span class="skn">C / C++</span><div class="skb"><div class="skf" data-w="80"></div></div></div>
+        <div class="ski"><span class="skn">SQL</span><div class="skb"><div class="skf" data-w="78"></div></div></div>
+        <div class="ski"><span class="skn">MATLAB</span><div class="skb"><div class="skf" data-w="72"></div></div></div>
+        <div class="ski"><span class="skn">R</span><div class="skb"><div class="skf" data-w="65"></div></div></div>
+        <div class="ski"><span class="skn">Java</span><div class="skb"><div class="skf" data-w="60"></div></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="sgt">ML / AI Libraries</div>
+      <div class="skl">
+        <div class="ski"><span class="skn">PyTorch</span><div class="skb"><div class="skf" data-w="93"></div></div></div>
+        <div class="ski"><span class="skn">TensorFlow / Keras</span><div class="skb"><div class="skf" data-w="85"></div></div></div>
+        <div class="ski"><span class="skn">OpenCV / YOLO</span><div class="skb"><div class="skf" data-w="88"></div></div></div>
+        <div class="ski"><span class="skn">NumPy / Pandas</span><div class="skb"><div class="skf" data-w="91"></div></div></div>
+        <div class="ski"><span class="skn">Matplotlib / Seaborn</span><div class="skb"><div class="skf" data-w="86"></div></div></div>
+        <div class="ski"><span class="skn">Scikit-learn</span><div class="skb"><div class="skf" data-w="82"></div></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="sgt">Technologies & Tools</div>
+      <div class="skl">
+        <div class="ski"><span class="skn">ROS / ROS2</span><div class="skb"><div class="skf" data-w="90"></div></div></div>
+        <div class="ski"><span class="skn">Git / GitHub</span><div class="skb"><div class="skf" data-w="91"></div></div></div>
+        <div class="ski"><span class="skn">Docker / Linux</span><div class="skb"><div class="skf" data-w="80"></div></div></div>
+        <div class="ski"><span class="skn">FAISS / Vector DBs</span><div class="skb"><div class="skf" data-w="75"></div></div></div>
+        <div class="ski"><span class="skn">Django</span><div class="skb"><div class="skf" data-w="68"></div></div></div>
+        <div class="ski"><span class="skn">Arduino / SolidWorks</span><div class="skb"><div class="skf" data-w="72"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="cw">
+    <div class="chl">Let's Build<em>Together.</em></div>
+    <p class="csub">Open to full-time roles in AI/ML Engineering, Data Analysis and Quantitative Research. Based in Manchester — open to remote and relocation.</p>
+    <div class="ccards">
+      <a href="mailto:rohan.inamdar222@gmail.com" class="cc"><div class="ccl">Email</div><div class="ccv">rohan.inamdar222@gmail.com</div></a>
+      <a href="https://www.linkedin.com/in/rohan-inamdar-47aa4b251/" target="_blank" class="cc"><div class="ccl">LinkedIn</div><div class="ccv">rohan-inamdar-47aa4b251</div></a>
+      <a href="https://github.com/irohan0" target="_blank" class="cc"><div class="ccl">GitHub</div><div class="ccv">github.com/irohan0</div></a>
+    </div>
+    <a href="mailto:rohan.inamdar222@gmail.com" class="bf">Send a Message →</a>
+  </div>
+</section>
+<footer><div class="fl">Rohan Inamdar</div><div class="fc">© 2026 · imrohaninamdar.com</div></footer>
+</div>
+
+<!-- ═══════════════════════════════════════════════ DATA ANALYST PAGE ══ -->
+<div class="page" id="page-da">
+<nav>
+  <a href="#" class="nl" data-page="main">R<em>.</em>Inamdar</a>
+  <ul class="nls">
+    <li><a href="#about-da">About</a></li>
+    <li><a href="#proj-da">Projects</a></li>
+    <li><a href="#skills-da">Skills</a></li>
+    <li><a href="#contact-da">Contact</a></li>
+  </ul>
+  <a href="mailto:rohan.inamdar222@gmail.com" class="nc">Hire Me →</a>
+</nav>
+
+<div class="rh-wrap">
+  <div class="hgrid"></div><div class="hglow"></div>
+  <a href="#" class="rh-back" data-page="main">Full Portfolio</a>
+  <div class="rh-pill"><div class="dot"></div>Data Analyst</div>
+  <h1 class="rh-title">Turning Data<em>Into Decisions.</em></h1>
+  <p class="rh-sub">MSc AI researcher with hands-on experience in <strong>statistical modelling, data pipelines, NLP analytics and ML-driven insight generation</strong>. I build end-to-end systems that go from raw data to actionable output.</p>
+  <div class="hctas">
+    <a href="#proj-da" class="bf">See Relevant Projects</a>
+    <a href="#contact-da" class="bg">Get In Touch</a>
+    <a href="https://www.linkedin.com/in/rohan-inamdar-47aa4b251/" target="_blank" class="bg">LinkedIn</a>
+  </div>
+</div>
+
+<section id="about-da">
+  <div class="sh"><span class="shn">01</span><h2 class="sht">Why Data Analysis?</h2><div class="shl"></div></div>
+  <div class="role-highlight">
+    <div class="rh-label">What I bring to a data analyst role</div>
+    <ul class="rh-points">
+      <li>Strong Python stack — NumPy, Pandas, Matplotlib, Seaborn, Scikit-learn</li>
+      <li>SQL proficiency for data extraction and pipeline work</li>
+      <li>ML background for advanced modelling beyond standard BI</li>
+      <li>NLP experience for text data, sentiment, and language analytics</li>
+      <li>Published researcher — rigorous, evidence-based thinking</li>
+      <li>Taught ML and data concepts to postgraduate students</li>
+      <li>R experience for statistical analysis and reporting</li>
+      <li>RAG pipeline experience — retrieval, indexing, evaluation metrics</li>
+    </ul>
+  </div>
+  <div class="alo">
+    <div class="al">
+      <div class="ib"><div class="il">Education</div><div class="iv"><strong>MSc Artificial Intelligence</strong><br>University of Manchester · Expected 2026</div></div>
+      <div class="ib"><div class="il">Undergraduate</div><div class="iv"><strong>B.Tech Electronics & Computer Engineering</strong><br>VIT Chennai · CGPA 8.38/10</div></div>
+      <div class="ib"><div class="il">Connect</div>
+        <div class="socs">
+          <a href="https://github.com/irohan0" target="_blank" class="soc">GitHub</a>
+          <a href="https://www.linkedin.com/in/rohan-inamdar-47aa4b251/" target="_blank" class="soc">LinkedIn</a>
+          <a href="mailto:rohan.inamdar222@gmail.com" class="soc">Email</a>
+          <a href="tel:+447553993034" class="soc">+44 7553 993034</a>
+        </div>
+      </div>
+    </div>
+    <div class="at">
+      <p>My analytical foundation was built across <strong>5 published research projects</strong> requiring rigorous data collection, statistical evaluation, and result interpretation. From benchmarking RAG retrieval pipelines to evaluating segmentation model performance against multiple baselines, I've consistently worked in data-heavy environments.</p>
+      <p>My MSc in AI at Manchester has deepened my grasp of <strong>statistical learning, experimental design, and evaluation methodology</strong>. I'm comfortable working with messy, real-world datasets — I've done it in agriculture, robotics sensor data, NLP corpora, and satellite imagery.</p>
+      <p>I combine the <strong>rigour of a researcher with the practicality of an engineer</strong> — I don't just analyse data, I build the pipelines that make analysis repeatable and scalable.</p>
+    </div>
+  </div>
+</section>
+
+<section id="proj-da">
+  <div class="sh"><span class="shn">02</span><h2 class="sht">Relevant Projects</h2><div class="shl"></div></div>
+  <div class="projg">
+    <div class="proj wide">
+      <div class="pb">
+        <div class="ph"><span class="pc">NLP · Data Pipeline · Evaluation</span><span class="py">2025</span></div>
+        <div class="pnm">RAG Culinary Assistant — Full Analytics Pipeline</div>
+        <div class="pd">Built a complete data pipeline from scraping to evaluation. Implemented benchmarking notebooks to compare retrieval strategies, measured precision/recall metrics, and conducted ablation studies to quantify the impact of each system component on output quality.</div>
+        <div class="pft"><div class="stk"><span class="st">Python</span><span class="st">Pandas</span><span class="st">FAISS</span><span class="st">NLP</span><span class="st">Evaluation Metrics</span></div><div class="plks"><a href="https://github.com/irohan0/rag-culinary-assistant" target="_blank" class="plk">GitHub</a></div></div>
+      </div>
+      <div class="pa">Data Pipeline · NLP · Analytics</div>
+    </div>
+    <div class="proj">
+      <div class="ph"><span class="pc">NLP · Sentiment Analysis</span><span class="py">2024</span></div>
+      <div class="pnm">Attention-Augmented BiLSTM Sentiment</div>
+      <div class="pd">Comparative analysis of sentiment models. Evaluated multi-head attention BiLSTM against baseline approaches using standard NLP metrics across multiple benchmark datasets.</div>
+      <div class="pft"><div class="stk"><span class="st">PyTorch</span><span class="st">NLP</span><span class="st">Statistical Evaluation</span></div><div class="plks"><a href="https://github.com/irohan0" target="_blank" class="plk">GitHub</a></div></div>
+    </div>
+    <div class="proj">
+      <div class="ph"><span class="pc">Computer Vision · Comparative Study</span><span class="py">2024</span></div>
+      <div class="pnm">Swin UNet — Model Benchmarking</div>
+      <div class="pd">Rigorous comparative evaluation of segmentation models across aerial image datasets. Statistical analysis of performance gains over DeepLab-v3+, UNet, and SegNet baselines. Published at CVIP 2024.</div>
+      <div class="pft"><div class="stk"><span class="st">Python</span><span class="st">Pandas</span><span class="st">Matplotlib</span><span class="st">Statistical Analysis</span></div><div class="plks"><a href="https://github.com/irohan0" target="_blank" class="plk">GitHub</a></div></div>
+    </div>
+    <div class="proj">
+      <div class="ph"><span class="pc">Safe RL · Survey & Analysis</span><span class="py">2024</span></div>
+      <div class="pnm">Safe RL for AVs — Systematic Review</div>
+      <div class="pd">Systematic literature review synthesising findings from 100+ papers on safe RL for autonomous vehicle control. Data-driven analysis of algorithm performance across environments. Published in Elsevier E-Prime.</div>
+      <div class="pft"><div class="stk"><span class="st">R</span><span class="st">Statistical Modelling</span><span class="st">Literature Mining</span></div><div class="plks"><a href="https://www.researchgate.net/publication/384859644" target="_blank" class="plk">View Paper</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills-da">
+  <div class="sh"><span class="shn">03</span><h2 class="sht">Skills</h2><div class="shl"></div></div>
+  <div class="skg">
+    <div>
+      <div class="sgt">Data & Analysis</div>
+      <div class="skl">
+        <div class="ski"><span class="skn">Python</span><div class="skb"><div class="skf" data-w="95"></div></div></div>
+        <div class="ski"><span class="skn">SQL</span><div class="skb"><div class="skf" data-w="78"></div></div></div>
+        <div class="ski"><span class="skn">R</span><div class="skb"><div class="skf" data-w="65"></div></div></div>
+        <div class="ski"><span class="skn">NumPy / Pandas</span><div class="skb"><div class="skf" data-w="91"></div></div></div>
+        <div class="ski"><span class="skn">Matplotlib / Seaborn</span><div class="skb"><div class="skf" data-w="86"></div></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="sgt">ML & NLP</div>
+      <div class="skl">
+        <div class="ski"><span class="skn">Scikit-learn</span><div class="skb"><div class="skf" data-w="82"></div></div></div>
+        <div class="ski"><span class="skn">PyTorch / TensorFlow</span><div class="skb"><div class="skf" data-w="90"></div></div></div>
+        <div class="ski"><span class="skn">NLP Pipelines</span><div class="skb"><div class="skf" data-w="85"></div></div></div>
+        <div class="ski"><span class="skn">FAISS / Vector Search</span><div class="skb"><div class="skf" data-w="75"></div></div></div>
+        <div class="ski"><span class="skn">Statistical Modelling</span><div class="skb"><div class="skf" data-w="80"></div></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="sgt">Tools & Workflow</div>
+      <div class="skl">
+        <div class="ski"><span class="skn">Jupyter Notebooks</span><div class="skb"><div class="skf" data-w="93"></div></div></div>
+        <div class="ski"><span class="skn">Git / GitHub</span><div class="skb"><div class="skf" data-w="91"></div></div></div>
+        <div class="ski"><span class="skn">Docker / Linux</span><div class="skb"><div class="skf" data-w="78"></div></div></div>
+        <div class="ski"><span class="skn">MATLAB</span><div class="skb"><div class="skf" data-w="72"></div></div></div>
+        <div class="ski"><span class="skn">LaTeX / Reporting</span><div class="skb"><div class="skf" data-w="82"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact-da">
+  <div class="cw">
+    <div class="chl">Let's Talk<em>Data.</em></div>
+    <p class="csub">Looking for a data analyst role in Manchester or remote. Let's connect.</p>
+    <div class="ccards">
+      <a href="mailto:rohan.inamdar222@gmail.com" class="cc"><div class="ccl">Email</div><div class="ccv">rohan.inamdar222@gmail.com</div></a>
+      <a href="https://www.linkedin.com/in/rohan-inamdar-47aa4b251/" target="_blank" class="cc"><div class="ccl">LinkedIn</div><div class="ccv">rohan-inamdar-47aa4b251</div></a>
+      <a href="https://github.com/irohan0" target="_blank" class="cc"><div class="ccl">GitHub</div><div class="ccv">github.com/irohan0</div></a>
+    </div>
+    <a href="mailto:rohan.inamdar222@gmail.com" class="bf">Get In Touch →</a>
+  </div>
+</section>
+<footer><div class="fl">Rohan Inamdar · Data Analyst</div><div class="fc">© 2026 · imrohaninamdar.com/data-analyst</div></footer>
+</div>
+
+<!-- ═══════════════════════════════════════════════ QUANT PAGE ══ -->
+<div class="page" id="page-quant">
+<nav>
+  <a href="#" class="nl" data-page="main">R<em>.</em>Inamdar</a>
+  <ul class="nls">
+    <li><a href="#about-quant">About</a></li>
+    <li><a href="#proj-quant">Projects</a></li>
+    <li><a href="#skills-quant">Skills</a></li>
+    <li><a href="#contact-quant">Contact</a></li>
+  </ul>
+  <a href="mailto:rohan.inamdar222@gmail.com" class="nc">Hire Me →</a>
+</nav>
+
+<div class="rh-wrap">
+  <div class="hgrid"></div><div class="hglow"></div>
+  <a href="#" class="rh-back" data-page="main">Full Portfolio</a>
+  <div class="rh-pill"><div class="dot"></div>Quantitative Analyst</div>
+  <h1 class="rh-title">Algorithmic Thinking.<em>Quantitative Rigour.</em></h1>
+  <p class="rh-sub">MSc AI researcher with a strong foundation in <strong>mathematical modelling, optimisation, statistical learning, and algorithmic problem-solving</strong> — the core toolkit of quantitative analysis.</p>
+  <div class="hctas">
+    <a href="#proj-quant" class="bf">See Relevant Projects</a>
+    <a href="#contact-quant" class="bg">Get In Touch</a>
+    <a href="https://scholar.google.com/citations?user=rnfdLu8AAAAJ&hl=en" target="_blank" class="bg">Google Scholar</a>
+  </div>
+</div>
+
+<section id="about-quant">
+  <div class="sh"><span class="shn">01</span><h2 class="sht">Why Quant?</h2><div class="shl"></div></div>
+  <div class="role-highlight">
+    <div class="rh-label">What I bring to a quant role</div>
+    <ul class="rh-points">
+      <li>Strong mathematical background — linear algebra, probability, optimisation</li>
+      <li>Deep RL expertise — reward shaping, policy optimisation, constraint handling</li>
+      <li>Algorithmic thinking honed across 5 published research projects</li>
+      <li>Python and MATLAB proficiency for numerical computing</li>
+      <li>Experience with stochastic environments (autonomous vehicle simulation)</li>
+      <li>Statistical modelling and hypothesis testing experience</li>
+      <li>Published systematic review of RL algorithms and their comparative performance</li>
+      <li>IEEE reviewer — exposure to cutting-edge quantitative methods</li>
+    </ul>
+  </div>
+  <div class="alo">
+    <div class="al">
+      <div class="ib"><div class="il">Education</div><div class="iv"><strong>MSc Artificial Intelligence</strong><br>University of Manchester · Expected 2026</div></div>
+      <div class="ib"><div class="il">Undergraduate</div><div class="iv"><strong>B.Tech Electronics & Computer Engineering</strong><br>VIT Chennai · CGPA 8.38/10</div></div>
+      <div class="ib"><div class="il">Connect</div>
+        <div class="socs">
+          <a href="https://www.linkedin.com/in/rohan-inamdar-47aa4b251/" target="_blank" class="soc">LinkedIn</a>
+          <a href="https://scholar.google.com/citations?user=rnfdLu8AAAAJ&hl=en" target="_blank" class="soc">Scholar</a>
+          <a href="mailto:rohan.inamdar222@gmail.com" class="soc">Email</a>
+          <a href="tel:+447553993034" class="soc">+44 7553 993034</a>
+        </div>
+      </div>
+    </div>
+    <div class="at">
+      <p>Quantitative work is fundamentally about building <strong>rigorous models under uncertainty</strong> and optimising decisions over time — which is exactly what I've done in my research. My work on <strong>safe reinforcement learning for autonomous vehicles</strong> required designing reward functions, handling stochastic state transitions, and imposing hard constraints on policy behaviour.</p>
+      <p>My MSc modules span <strong>Knowledge Representation, Probabilistic Reasoning, and NLP</strong> — all grounded in mathematical formalism. I have strong experience with optimisation in high-dimensional spaces, both in theory and implementation.</p>
+      <p>I'm drawn to quant roles because they demand the same mindset I've developed as a researcher: <strong>formulate the problem precisely, model it rigorously, validate empirically.</strong></p>
+    </div>
+  </div>
+</section>
+
+<section id="proj-quant">
+  <div class="sh"><span class="shn">02</span><h2 class="sht">Relevant Projects</h2><div class="shl"></div></div>
+  <div class="projg">
+    <div class="proj wide">
+      <div class="pb">
+        <div class="ph"><span class="pc">RL · Optimisation · Published</span><span class="py">2024</span></div>
+        <div class="pnm">Safe RL for Autonomous Vehicles — Constrained Optimisation</div>
+        <div class="pd">Researched and implemented constrained policy optimisation for safe trajectory planning in stochastic environments. Designed reward shaping functions with hard safety constraints. Published systematic review of RL algorithm performance in Elsevier E-Prime. Directly analogous to risk-constrained portfolio optimisation.</div>
+        <div class="pft"><div class="stk"><span class="st">Python</span><span class="st">PyTorch</span><span class="st">RL</span><span class="st">Optimisation</span><span class="st">Stochastic Modelling</span></div><div class="plks"><a href="https://www.researchgate.net/publication/384859644" target="_blank" class="plk">View Paper</a></div></div>
+      </div>
+      <div class="pa">Constrained RL · Stochastic Optimisation</div>
+    </div>
+    <div class="proj">
+      <div class="ph"><span class="pc">RL · TD3 · Numerical</span><span class="py">2023</span></div>
+      <div class="pnm">TD3 Deep RL Robot Navigation</div>
+      <div class="pd">Implemented TD3 (Twin Delayed DDPG) — an actor-critic algorithm with double Q-learning for variance reduction. Trained agents in continuous action spaces under dynamic constraints. 82% navigation accuracy.</div>
+      <div class="pft"><div class="stk"><span class="st">PyTorch</span><span class="st">TD3</span><span class="st">Continuous Control</span><span class="st">MATLAB</span></div><div class="plks"><a href="https://github.com/irohan0" target="_blank" class="plk">GitHub</a></div></div>
+    </div>
+    <div class="proj">
+      <div class="ph"><span class="pc">Statistical ML · RAG · Evaluation</span><span class="py">2025</span></div>
+      <div class="pnm">RAG Pipeline — Systematic Evaluation</div>
+      <div class="pd">Designed ablation studies and benchmarking methodology to isolate the contribution of each RAG component. Statistical evaluation framework measuring precision, recall, and generation quality across configurations.</div>
+      <div class="pft"><div class="stk"><span class="st">Python</span><span class="st">Statistical Testing</span><span class="st">Evaluation Design</span></div><div class="plks"><a href="https://github.com/irohan0/rag-culinary-assistant" target="_blank" class="plk">GitHub</a></div></div>
+    </div>
+    <div class="proj">
+      <div class="ph"><span class="pc">Algorithmic · 3D Modelling · IEEE</span><span class="py">2024</span></div>
+      <div class="pnm">Lightweight 3D Classifier — Efficiency Optimisation</div>
+      <div class="pd">Designed a computationally efficient point cloud network using non-local attention, minimising model complexity while maximising accuracy. Beat SOTA by 1.4% — a direct trade-off optimisation problem. Published in IEEE Access.</div>
+      <div class="pft"><div class="stk"><span class="st">PyTorch</span><span class="st">Algorithmic Design</span><span class="st">Efficiency Modelling</span></div><div class="plks"><a href="https://github.com/irohan0" target="_blank" class="plk">GitHub</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills-quant">
+  <div class="sh"><span class="shn">03</span><h2 class="sht">Skills</h2><div class="shl"></div></div>
+  <div class="skg">
+    <div>
+      <div class="sgt">Mathematical & Statistical</div>
+      <div class="skl">
+        <div class="ski"><span class="skn">Linear Algebra</span><div class="skb"><div class="skf" data-w="90"></div></div></div>
+        <div class="ski"><span class="skn">Probability & Stats</span><div class="skb"><div class="skf" data-w="85"></div></div></div>
+        <div class="ski"><span class="skn">Optimisation Theory</span><div class="skb"><div class="skf" data-w="82"></div></div></div>
+        <div class="ski"><span class="skn">Stochastic Processes</span><div class="skb"><div class="skf" data-w="78"></div></div></div>
+        <div class="ski"><span class="skn">MATLAB</span><div class="skb"><div class="skf" data-w="72"></div></div></div>
+        <div class="ski"><span class="skn">R</span><div class="skb"><div class="skf" data-w="65"></div></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="sgt">Algorithmic & ML</div>
+      <div class="skl">
+        <div class="ski"><span class="skn">Python</span><div class="skb"><div class="skf" data-w="95"></div></div></div>
+        <div class="ski"><span class="skn">Reinforcement Learning</span><div class="skb"><div class="skf" data-w="90"></div></div></div>
+        <div class="ski"><span class="skn">PyTorch</span><div class="skb"><div class="skf" data-w="93"></div></div></div>
+        <div class="ski"><span class="skn">NumPy / Pandas</span><div class="skb"><div class="skf" data-w="91"></div></div></div>
+        <div class="ski"><span class="skn">Scikit-learn</span><div class="skb"><div class="skf" data-w="82"></div></div></div>
+        <div class="ski"><span class="skn">SQL</span><div class="skb"><div class="skf" data-w="78"></div></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="sgt">Research & Tools</div>
+      <div class="skl">
+        <div class="ski"><span class="skn">Experimental Design</span><div class="skb"><div class="skf" data-w="88"></div></div></div>
+        <div class="ski"><span class="skn">Hypothesis Testing</span><div class="skb"><div class="skf" data-w="82"></div></div></div>
+        <div class="ski"><span class="skn">TensorBoard / Monitoring</span><div class="skb"><div class="skf" data-w="80"></div></div></div>
+        <div class="ski"><span class="skn">LaTeX / Academic Writing</span><div class="skb"><div class="skf" data-w="85"></div></div></div>
+        <div class="ski"><span class="skn">Git / Jupyter</span><div class="skb"><div class="skf" data-w="91"></div></div></div>
+        <div class="ski"><span class="skn">C++ (performance)</span><div class="skb"><div class="skf" data-w="72"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact-quant">
+  <div class="cw">
+    <div class="chl">Let's Model<em>The Future.</em></div>
+    <p class="csub">Open to quant analyst and quantitative research roles. Based in Manchester, open to London and remote.</p>
+    <div class="ccards">
+      <a href="mailto:rohan.inamdar222@gmail.com" class="cc"><div class="ccl">Email</div><div class="ccv">rohan.inamdar222@gmail.com</div></a>
+      <a href="https://www.linkedin.com/in/rohan-inamdar-47aa4b251/" target="_blank" class="cc"><div class="ccl">LinkedIn</div><div class="ccv">rohan-inamdar-47aa4b251</div></a>
+      <a href="https://scholar.google.com/citations?user=rnfdLu8AAAAJ&hl=en" target="_blank" class="cc"><div class="ccl">Google Scholar</div><div class="ccv">5 publications</div></a>
+    </div>
+    <a href="mailto:rohan.inamdar222@gmail.com" class="bf">Get In Touch →</a>
+  </div>
+</section>
+<footer><div class="fl">Rohan Inamdar · Quant Analyst</div><div class="fc">© 2026 · imrohaninamdar.com/quant</div></footer>
+</div>
+
+<!-- ═══════════════════════════════════════════════ AI/ML PAGE ══ -->
+<div class="page" id="page-aiml">
+<nav>
+  <a href="#" class="nl" data-page="main">R<em>.</em>Inamdar</a>
+  <ul class="nls">
+    <li><a href="#about-aiml">About</a></li>
+    <li><a href="#research-aiml">Research</a></li>
+    <li><a href="#proj-aiml">Projects</a></li>
+    <li><a href="#skills-aiml">Skills</a></li>
+    <li><a href="#contact-aiml">Contact</a></li>
+  </ul>
+  <a href="mailto:rohan.inamdar222@gmail.com" class="nc">Hire Me →</a>
+</nav>
+
+<div class="rh-wrap">
+  <div class="hgrid"></div><div class="hglow"></div>
+  <a href="#" class="rh-back" data-page="main">Full Portfolio</a>
+  <div class="rh-pill"><div class="dot"></div>AI · ML Engineer</div>
+  <h1 class="rh-title">Building AI<em>That Works.</em></h1>
+  <p class="rh-sub">MSc AI researcher with <strong>5 publications, 2 patents and 10+ projects</strong> spanning NLP, computer vision, safe RL, and robotics. I build models end-to-end — from architecture design to deployed systems.</p>
+  <div class="hctas">
+    <a href="#proj-aiml" class="bf">See Projects</a>
+    <a href="https://github.com/irohan0" target="_blank" class="bg">GitHub</a>
+    <a href="https://scholar.google.com/citations?user=rnfdLu8AAAAJ&hl=en" target="_blank" class="bg">Google Scholar</a>
+    <a href="#contact-aiml" class="bg">Contact</a>
+  </div>
+</div>
+
+<section id="about-aiml">
+  <div class="sh"><span class="shn">01</span><h2 class="sht">AI / ML Background</h2><div class="shl"></div></div>
+  <div class="role-highlight">
+    <div class="rh-label">What I bring to an AI/ML engineering role</div>
+    <ul class="rh-points">
+      <li>5 peer-reviewed publications — IEEE Access, Elsevier, Springer, CVIP</li>
+      <li>2 patents filed in India — surveillance systems and robotics</li>
+      <li>End-to-end RAG system built from scratch (FAISS, embeddings, Gradio)</li>
+      <li>Published work on Safe RL, 3D Vision, Segmentation, NLP</li>
+      <li>KEITI-funded research intern at Jeonbuk National University, South Korea</li>
+      <li>PyTorch-first ML engineer — CNNs, Transformers, LSTMs, RL agents</li>
+      <li>ROS2 robotics — real hardware deployment on TurtleBot3</li>
+      <li>IEEE ACCESS reviewer for Robotics manuscripts</li>
+    </ul>
+  </div>
+  <div class="alo">
+    <div class="al">
+      <div class="ib"><div class="il">Education</div><div class="iv"><strong>MSc Artificial Intelligence</strong><br>University of Manchester · Expected 2026</div></div>
+      <div class="ib"><div class="il">Undergraduate</div><div class="iv"><strong>B.Tech Electronics & Computer Engineering</strong><br>VIT Chennai · CGPA 8.38/10</div></div>
+      <div class="ib"><div class="il">Connect</div>
+        <div class="socs">
+          <a href="https://github.com/irohan0" target="_blank" class="soc">GitHub</a>
+          <a href="https://www.linkedin.com/in/rohan-inamdar-47aa4b251/" target="_blank" class="soc">LinkedIn</a>
+          <a href="https://scholar.google.com/citations?user=rnfdLu8AAAAJ&hl=en" target="_blank" class="soc">Scholar</a>
+          <a href="mailto:rohan.inamdar222@gmail.com" class="soc">Email</a>
+        </div>
+      </div>
+    </div>
+    <div class="at">
+      <p>I've been building and publishing AI systems since my second year of undergrad. What separates me from most candidates is that <strong>my projects aren't just code — they're published research</strong>. Every major project I've worked on has been evaluated rigorously, compared against baselines, and documented to publication standard.</p>
+      <p>My technical range is broad: <strong>transformer architectures for vision and NLP</strong>, reinforcement learning in continuous action spaces, 3D point cloud processing, RAG pipeline engineering, and robotic systems with real-world hardware deployment. I'm comfortable from research paper to GitHub to deployed demo.</p>
+      <p>I bring <strong>research-grade rigour</strong> to engineering problems and <strong>engineering practicality</strong> to research questions — the combination that makes an effective ML engineer.</p>
+    </div>
+  </div>
+</section>
+
+<section id="research-aiml">
+  <div class="sh"><span class="shn">02</span><h2 class="sht">Research Experience</h2><div class="shl"></div></div>
+  <div class="rlist">
+    <div class="ri">
+      <div class="rp">Fall 2023 –<br>Present</div>
+      <div><div class="ro">SENSE Lab, VIT Chennai</div><div class="rr">Researcher — Safe RL & Semantic Segmentation</div>
+        <ul class="rb">
+          <li>Researched safe trajectory planning for self-driving vehicles using constrained Reinforcement Learning</li>
+          <li>Developed hybrid UNet + Swin Transformer model for precise satellite image segmentation</li>
+          <li>Building a unified lightweight model covering aerial, ground and underwater datasets</li>
+          <li>Contributed to 2 published journal papers; mentored by Prof. Nitish Katal</li>
+        </ul>
+      </div>
+      <div class="rbdg">Chennai, India</div>
+    </div>
+    <div class="ri">
+      <div class="rp">Summer<br>2024</div>
+      <div><div class="ro">Jeonbuk National University · KEITI Funded</div><div class="rr">Research Intern — 3D Object Classification</div>
+        <ul class="rb">
+          <li>Funded by Korea Environmental Industry and Technology Institute</li>
+          <li>Designed lightweight Point Cloud Network for 3D classification in AR/VR</li>
+          <li>Outperformed SOTA baseline by 1.4% on benchmark datasets</li>
+        </ul>
+      </div>
+      <div class="rbdg">South Korea</div>
+    </div>
+    <div class="ri">
+      <div class="rp">Winter –<br>Summer 2024</div>
+      <div><div class="ro">SENSE Lab, VIT Chennai</div><div class="rr">Researcher — Robot Hand & Voice Navigation</div>
+        <ul class="rb">
+          <li>Voice-enabled rerouting system for robot navigation failure recovery on TurtleBot3 / Nav2</li>
+          <li>Designed precision robot hand for fine manipulation — filed as Indian patent #202441087748</li>
+        </ul>
+      </div>
+      <div class="rbdg">Chennai, India</div>
+    </div>
+  </div>
+</section>
+
+<section id="proj-aiml">
+  <div class="sh"><span class="shn">03</span><h2 class="sht">Projects</h2><div class="shl"></div></div>
+  <div class="projg">
+    <div class="proj wide">
+      <div class="pb">
+        <div class="ph"><span class="pc">RAG · LLM · NLP · 2025</span><span class="py">Active</span></div>
+        <div class="pnm">RAG Culinary Assistant</div>
+        <div class="pd">End-to-end RAG system built from scratch across 6 Jupyter notebooks — FAISS-based vector ingestion, LLM inference, benchmarking against baseline approaches, evaluation metrics (precision/recall/BLEU), and ablation studies. Gradio UI for demo.</div>
+        <div class="pft"><div class="stk"><span class="st">RAG</span><span class="st">FAISS</span><span class="st">Python</span><span class="st">Gradio</span><span class="st">Embeddings</span></div><div class="plks"><a href="https://github.com/irohan0/rag-culinary-assistant" target="_blank" class="plk">GitHub</a></div></div>
+      </div>
+      <div class="pa">LLM · RAG · NLP Pipeline</div>
+    </div>
+    <div class="proj">
+      <div class="ph"><span class="pc">Computer Vision · IEEE Access</span><span class="py">2024</span></div>
+      <div class="pnm">Point Cloud 3D Classifier</div>
+      <div class="pd">Lightweight CNN with non-local attention for 3D object classification. +1.4% over SOTA. KEITI-funded. Published IEEE Access.</div>
+      <div class="pft"><div class="stk"><span class="st">PyTorch</span><span class="st">3D Vision</span><span class="st">Attention</span></div><div class="plks"><a href="https://github.com/irohan0" target="_blank" class="plk">GitHub</a></div></div>
+    </div>
+    <div class="proj">
+      <div class="ph"><span class="pc">Segmentation · CVIP 2024</span><span class="py">2024</span></div>
+      <div class="pnm">Swin Transformer + UNet</div>
+      <div class="pd">Hybrid encoder-decoder fusing Swin Transformer with UNet for aerial image segmentation. Outperforms DeepLab-v3+, SegNet. Published CVIP 2024.</div>
+      <div class="pft"><div class="stk"><span class="st">PyTorch</span><span class="st">Transformers</span><span class="st">Segmentation</span></div><div class="plks"><a href="https://github.com/irohan0" target="_blank" class="plk">GitHub</a></div></div>
+    </div>
+    <div class="proj">
+      <div class="ph"><span class="pc">NLP · Attention</span><span class="py">2024</span></div>
+      <div class="pnm">Attention-Augmented BiLSTM</div>
+      <div class="pd">Multi-head attention over BiLSTM for sentiment analysis. Outperforms standard LSTM and transformer baselines on complex language benchmarks.</div>
+      <div class="pft"><div class="stk"><span class="st">PyTorch</span><span class="st">Attention</span><span class="st">BiLSTM</span></div><div class="plks"><a href="https://github.com/irohan0" target="_blank" class="plk">GitHub</a></div></div>
+    </div>
+    <div class="proj">
+      <div class="ph"><span class="pc">Computer Vision · 97%</span><span class="py">2023</span></div>
+      <div class="pnm">Lip Reading — 3DCNN + BiLSTM</div>
+      <div class="pd">97% accuracy sentence-level lip reading. 3D convolution + bidirectional LSTM deployed as a full Django web application for real-time subtitle generation.</div>
+      <div class="pft"><div class="stk"><span class="st">TensorFlow</span><span class="st">3D-CNN</span><span class="st">Django</span></div><div class="plks"><a href="https://github.com/irohan0" target="_blank" class="plk">GitHub</a></div></div>
+    </div>
+    <div class="proj">
+      <div class="ph"><span class="pc">Deep Learning</span><span class="py">2024</span></div>
+      <div class="pnm">Deepfake Detection</div>
+      <div class="pd">Dual-model pipeline — GRU for video temporality + CNN for frames. 82% real-time detection accuracy across diverse datasets.</div>
+      <div class="pft"><div class="stk"><span class="st">PyTorch</span><span class="st">GRU</span><span class="st">CNN</span></div><div class="plks"><a href="https://github.com/irohan0" target="_blank" class="plk">GitHub</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills-aiml">
+  <div class="sh"><span class="shn">04</span><h2 class="sht">Skills</h2><div class="shl"></div></div>
+  <div class="skg">
+    <div>
+      <div class="sgt">ML Frameworks</div>
+      <div class="skl">
+        <div class="ski"><span class="skn">PyTorch</span><div class="skb"><div class="skf" data-w="93"></div></div></div>
+        <div class="ski"><span class="skn">TensorFlow / Keras</span><div class="skb"><div class="skf" data-w="85"></div></div></div>
+        <div class="ski"><span class="skn">Scikit-learn</span><div class="skb"><div class="skf" data-w="82"></div></div></div>
+        <div class="ski"><span class="skn">OpenCV / YOLO</span><div class="skb"><div class="skf" data-w="88"></div></div></div>
+        <div class="ski"><span class="skn">Hugging Face</span><div class="skb"><div class="skf" data-w="78"></div></div></div>
+        <div class="ski"><span class="skn">FAISS / Vector DBs</span><div class="skb"><div class="skf" data-w="75"></div></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="sgt">AI Domains</div>
+      <div class="skl">
+        <div class="ski"><span class="skn">NLP & LLMs / RAG</span><div class="skb"><div class="skf" data-w="85"></div></div></div>
+        <div class="ski"><span class="skn">Computer Vision</span><div class="skb"><div class="skf" data-w="90"></div></div></div>
+        <div class="ski"><span class="skn">Reinforcement Learning</span><div class="skb"><div class="skf" data-w="88"></div></div></div>
+        <div class="ski"><span class="skn">3D Point Clouds</span><div class="skb"><div class="skf" data-w="80"></div></div></div>
+        <div class="ski"><span class="skn">Semantic Segmentation</span><div class="skb"><div class="skf" data-w="85"></div></div></div>
+        <div class="ski"><span class="skn">Robotics / ROS2</span><div class="skb"><div class="skf" data-w="90"></div></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="sgt">Engineering</div>
+      <div class="skl">
+        <div class="ski"><span class="skn">Python</span><div class="skb"><div class="skf" data-w="95"></div></div></div>
+        <div class="ski"><span class="skn">C / C++</span><div class="skb"><div class="skf" data-w="80"></div></div></div>
+        <div class="ski"><span class="skn">Git / Docker / Linux</span><div class="skb"><div class="skf" data-w="85"></div></div></div>
+        <div class="ski"><span class="skn">Jupyter / Gradio</span><div class="skb"><div class="skf" data-w="90"></div></div></div>
+        <div class="ski"><span class="skn">Django</span><div class="skb"><div class="skf" data-w="68"></div></div></div>
+        <div class="ski"><span class="skn">SQL</span><div class="skb"><div class="skf" data-w="78"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact-aiml">
+  <div class="cw">
+    <div class="chl">Let's Build<em>Something Real.</em></div>
+    <p class="csub">Open to AI/ML engineering and research roles. Based in Manchester — open to London, remote, and relocation.</p>
+    <div class="ccards">
+      <a href="mailto:rohan.inamdar222@gmail.com" class="cc"><div class="ccl">Email</div><div class="ccv">rohan.inamdar222@gmail.com</div></a>
+      <a href="https://github.com/irohan0" target="_blank" class="cc"><div class="ccl">GitHub</div><div class="ccv">github.com/irohan0</div></a>
+      <a href="https://www.linkedin.com/in/rohan-inamdar-47aa4b251/" target="_blank" class="cc"><div class="ccl">LinkedIn</div><div class="ccv">rohan-inamdar-47aa4b251</div></a>
+    </div>
+    <a href="mailto:rohan.inamdar222@gmail.com" class="bf">Get In Touch →</a>
+  </div>
+</section>
+<footer><div class="fl">Rohan Inamdar · AI / ML Engineer</div><div class="fc">© 2026 · imrohaninamdar.com/ai-ml</div></footer>
+</div>
+
+<script>
+const tabs = document.querySelectorAll('.role-tab');
+const pages = document.querySelectorAll('.page');
+
+function switchPage(id) {
+  pages.forEach(p => p.classList.remove('active'));
+  tabs.forEach(t => t.classList.remove('active'));
+  const target = document.getElementById('page-' + id);
+  if (target) target.classList.add('active');
+  const tab = document.querySelector('[data-page="' + id + '"]');
+  if (tab) tab.classList.add('active');
+  window.scrollTo(0, 0);
+  initSkillBars();
+  initScrollReveal();
+}
+
+tabs.forEach(t => {
+  t.addEventListener('click', e => {
+    e.preventDefault();
+    switchPage(t.dataset.page);
+  });
+});
+
+document.querySelectorAll('[data-page]').forEach(el => {
+  if (!el.classList.contains('role-tab')) {
+    el.addEventListener('click', e => {
+      e.preventDefault();
+      switchPage(el.dataset.page);
+    });
+  }
+});
+
+function initSkillBars() {
+  document.querySelectorAll('.skf').forEach(b => { b.style.width = '0'; });
+  setTimeout(() => {
+    document.querySelectorAll('.page.active .skf').forEach(b => {
+      b.style.width = b.dataset.w + '%';
+    });
+  }, 120);
+}
+
+function initScrollReveal() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.page.active .ri, .page.active .pub, .page.active .proj').forEach(el => {
+    el.classList.remove('vis');
+    obs.observe(el);
+  });
+}
+
+initSkillBars();
+initScrollReveal();
+</script>
+</body>
+</html>
